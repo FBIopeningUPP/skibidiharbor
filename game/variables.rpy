@@ -19,3 +19,7 @@ default agent_choice = ""
 
 default memory_recovered = False
 default memory_destroyed = False
+
+default security_alert = 0
+default reset_stopped = False
+default lab_keycard = False
