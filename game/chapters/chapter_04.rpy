@@ -60,15 +60,17 @@ label security_door:
 
         "you swipe the keycard"
 
-        "ACCESS GRANTED"
+        "IDENTITY VERIFIED: SUBJECT 67"
 
-        jump reset_chamber
-    
+        "SECONDARY AUTHENTICATION REQUIRED"
+
+        jump hacking_terminal
+
     else:
 
-        "ACCESS DENIED"
-
-        jay "bro where is the admin"
+        "ACCESS DENIED - KEYCARD REQUIRED"
+        
+        jay "bro wheretf is the admin"
 
         jump lab_entrance
     
@@ -106,6 +108,78 @@ label reset_decision:
             $ reset_stopped = False
             jump chapter_04_end
 
+label hacking_terminal:
+
+    "SECURTY TERMINAL v6.7"
+
+    "ENTER THREE DIGIT ACCESS CODE"
+
+    "HINT: YOUR SUBJECT NUMBER"
+
+    menu:
+
+        "enter 404":
+            jump hack_failed
+
+        "enter 067":
+            jump hack_success
+
+        "enter 777":
+            jump hack_failed
+        
+        "enter 999":
+            jump hack_failed
+
+label hack_failed:
+
+    $ hack_attempts += 1
+    $ security_alert += 1
+
+    "INCORRECT ACCESS CODE"
+
+    if hack_attempts >= 3:
+
+        "MAXIMUM LOCKDOWN ACTIVATED"
+
+        "SECURITY LOCKDOWN ACTIVAAATED"
+
+        jay "BRO got banned from his own brain"
+
+        jump hack_lockdown
+    
+    else:
+
+        jay "nah let me cook"
+
+        jump hacking_terminal
+
+label hack_success:
+
+    $ door_unlocked = True
+
+    "ACCESS GRANTED"
+
+    "WELCOME BACK, ADMINSTRATOR 67"
+
+    jay "WAIT IM THE ADMIN???"
+
+    jump reset_chamber
+
+label hack_lockdown:
+
+    "a security drone activatesd"
+
+    "red lights begin flashing"
+
+    unknown "UNAUTHORIZED ACCESS DETECTED"
+
+    jay "bro spwnaed the final boss"
+
+    "you crawl through an mergency maintence hatch"
+
+    $ sanity = max(0, sanity - 10)
+
+    jump reset_chamber
 
 label chapter_04_end:
 
