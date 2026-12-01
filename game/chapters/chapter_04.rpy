@@ -285,4 +285,4 @@ label chapter_04_end:
 
     "END OF CHAPTER 4"
 
-    chapter_04_end
+    jump chapter_05

@@ -113,7 +113,7 @@ label archive_memory_03:
 
     jump archive_menu
 
-label archive_memory_04
+label archive_memory_04:
 
     "MEMORY 004- THE ORIGINAL"
 
@@ -184,7 +184,7 @@ label memory_wrong:
     $ memory_answered = True
     $ memory_correct = False
 
-    $ sanity - max(0, sanity - 10)
+    $ sanity = max(0, sanity - 10)
 
     "MEMORY RECONSTRUCTION FAILED"
 
@@ -237,5 +237,7 @@ label chapter_05_end:
     "SUBJECT 67 - LOCATION EXPOSED"
 
     "END OF CHAPTER 5"
+
+    return
 
     return
