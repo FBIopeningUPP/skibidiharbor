@@ -85,9 +85,6 @@ label room_investigation:
         "play LOOP6767 cassette" if cassette_found and not cassette_played:
             jump play_cassette
 
-        "play LOOP6767 cassette" if cassette_found and not cassette_played:
-            jump play_cassette
-
         "leave the room":
             jump room_exit
 

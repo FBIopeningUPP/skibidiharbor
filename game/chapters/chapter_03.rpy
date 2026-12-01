@@ -40,7 +40,7 @@ label chapter_03:
 
         jump interrogation_intro
 
-label subway_intro
+label subway_intro:
 
     "yuna places a stolen folder on the table"
 
@@ -188,7 +188,7 @@ label memory_scene_end:
 
         jay "bro even my brain has a recycle bin"
     
-    if sanity <= 50:
+    if sanity <= 70:
 
         "the walls begin breathing"
 

@@ -91,12 +91,13 @@ label chamber_investigation:
         "examine the body":
             jump examine_chamber_body
 
-        "read the experiment logs"
+        "read the experiment logs":
+            jump read_experiment_logs
 
         "access the security camera":
             jump inspect_chamber_camera
         
-        "access the hidden archive": if chamber_logs_read and chamber_camera_checked and not secret_file_found:
+        "access the hidden archive" if chamber_logs_read and chamber_camera_checked and not secret_file_found:
             jump hidden_archive
         
         "activate the reset terminal" if chamber_body_examined:
@@ -145,8 +146,6 @@ label hack_failed:
     if hack_attempts >= 3:
 
         "MAXIMUM LOCKDOWN ACTIVATED"
-
-        "SECURITY LOCKDOWN ACTIVAAATED"
 
         jay "BRO got banned from his own brain"
 
@@ -216,10 +215,10 @@ label read_experiment_logs:
 
     "you open the experiemnt logs"
 
-    "ATEMPT 01: FAIELD"
-    "ATEMPT 01: FAIELD"
-    "ATEMPT 01: FAIELD"
-    "ATEMPT 01: FAIELD"
+    "ATTEMPT 01: FAILED"
+    "ATTEMPT 02: FAILED"
+    "ATTEMPT 03: FAILED"
+    "ATTEMPT 04: FAILED"
 
     "a finaly entry catches your attention"
 
@@ -231,7 +230,7 @@ label read_experiment_logs:
 
     jump chamber_investigation
 
-label inspect_chamber_camera
+label inspect_chamber_camera:
 
     "you access the security recordings"
 
@@ -249,6 +248,15 @@ label inspect_chamber_camera
 
     jump chamber_investigation
 
+label hidden_archive:
+
+    "you copy an encrypted file from the hidden archive"
+
+    $ secret_file_found = True
+    $ evidence.append("REPLACEMENT PROTOCOL")
+
+    jump chamber_investigation
+
 label chapter_04_end:
 
     scene black
@@ -258,7 +266,12 @@ label chapter_04_end:
         "RESET PROTOCOL TERMINATED"
 
         unknown "you just made a terrible mistake"
-        
+
+    else:
+
+        "MEMORY RESET INITIATED"
+
+        unknown "welcome to attempt 68"
 
     if secret_file_found:
 
@@ -270,13 +283,6 @@ label chapter_04_end:
 
         jay "bro i think im the villian"
 
-        
-    else:
-
-        "MEMORY RESET INITIATED"
-
-        unknown "welcome to attempt 68"
-
     "END OF CHAPTER 4"
 
-    return
+    chapter_04_end
