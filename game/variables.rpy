@@ -29,3 +29,14 @@ default chamber_body_examined = False
 default chamber_logs_read = False
 default chamber_camera_checked = False
 default secret_file_found = False
+
+
+default yuna_found = False
+
+default memory_01_seen = False
+default memory_02_seen = False
+default memory_03_seen = False
+default memory_04_seen = False
+
+default memory_answered = False
+default memory_correct = False
