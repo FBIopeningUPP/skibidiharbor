@@ -82,20 +82,25 @@ label reset_chamber:
 
     jay "nah bro got mass produced"
 
-    if memory_recovered:
+    jump chamber_investigation
 
-        "you recognize the man from your recovered memory"
+label chamber_investigation:
 
-        jay "i was here before"
+    menu:
 
-    else:
+        "examine the body":
+            jump examine_chamber_body
 
-        "the face looks familiar"
+        "read the experiment logs"
 
-        "but you cannot remember why"
-
-    jump reset_decision
-
+        "access the security camera":
+            jump inspect_chamber_camera
+        
+        "access the hidden archive": if chamber_logs_read and chamber_camera_checked and not secret_file_found:
+            jump hidden_archive
+        
+        "activate the reset terminal" if chamber_body_examined:
+            jump reset_decision
 
 label reset_decision:
 
@@ -181,6 +186,69 @@ label hack_lockdown:
 
     jump reset_chamber
 
+label examine_chamber_body:
+
+    "you approach the glass chamber"
+
+    "the body looks exactly like you"
+
+    "a label is attached to the glass"
+
+    "ORGINAL SUBJECT: JAY"
+
+    "STATUS: TERMINATED"
+
+    if memory_recovered:
+
+        "you recognize the man from your receovred memory"
+
+        jay "i remember holding that gun"
+    
+    else:
+
+        jay "why does this guy look like my character preset"
+
+    $ chamber_body_examined = True
+
+    jump chamber_investigation
+
+label read_experiment_logs:
+
+    "you open the experiemnt logs"
+
+    "ATEMPT 01: FAIELD"
+    "ATEMPT 01: FAIELD"
+    "ATEMPT 01: FAIELD"
+    "ATEMPT 01: FAIELD"
+
+    "a finaly entry catches your attention"
+
+    "PROJECT DIRECTOR: YUNA"
+
+    jay "NAH SHE WAS THE ADMIN THIS WHOEL TIME"
+
+    $ chamber_logs_read = True
+
+    jump chamber_investigation
+
+label inspect_chamber_camera
+
+    "you access the security recordings"
+
+    "FOOTAGE: 03:33 AM"
+
+    "the recording shows yuna entering the lab"
+
+    "she approaches the original jay"
+
+    "the footage suddenly cuts to black"
+
+    jay "bro the cctv got plot armor"
+
+    $ chamber_camera_checked = True
+
+    jump chamber_investigation
+
 label chapter_04_end:
 
     scene black
@@ -190,7 +258,19 @@ label chapter_04_end:
         "RESET PROTOCOL TERMINATED"
 
         unknown "you just made a terrible mistake"
+        
 
+    if secret_file_found:
+
+        "a hidden message appears"
+
+        "DIRECTOR YUNA: identity compormosied"
+
+        "SUBJECT 67: replacement protcol activateed"
+
+        jay "bro i think im the villian"
+
+        
     else:
 
         "MEMORY RESET INITIATED"
