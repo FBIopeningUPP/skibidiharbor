@@ -1,0 +1,56 @@
+label chapter_08:
+
+    scene black
+
+    "CHAPTER 8: SUBJECT 66"
+
+    "a hidden elevator beneath the arcade drops into a freezing concrete vault"
+
+    "rows of 3d pritners hum in the dark"
+
+    jay "nah bro this is litreally a jay factory"
+
+    jump ch8_subject_66
+
+label ch8_subject_66:
+
+    "a scarred figure steps out from behind the printers"
+
+    unknown "took you long enough 67"
+
+    jay "wait youre the guy from the hotel. the one who said i burned you"
+
+    unknown " i am subject 66. yuna left me in the fire and printed you to replace men"
+
+    menu:
+        "ask who runs the agents":
+            unknown "the city council. they fund operation rizz to erase witness"
+            jump ch8_choice
+        "ask why he didnt die":
+            $ sanity = max(0, sanity - 5)
+            unknown "because the 3d printer doesnt print souls,, jay just leftovers"
+            jump ch8_choice
+
+label ch8_choice:
+
+    unknown " help me burn the core tonight or walk away and wait for attempt 68"
+
+    menu:
+        "take his master key":
+            $ evidence.append("VAULT MASTER KEY")
+            $ yuna_trust -= 1
+            jay "alright. lets see what this key opens"
+            jump ch8_end
+
+        "refuse and leave":
+            $ yuna_trust += 1
+            jay "nah im not starting another fire"
+            jump ch8_end
+
+label ch8_end:
+
+    "sirens echo from the harbor above"
+
+    "END OF CHAPTER 8"
+
+    jump chapter_09

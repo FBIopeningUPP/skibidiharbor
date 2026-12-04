@@ -81,6 +81,8 @@ label archive_memory_01:
 
     "you see urself standing outside room 404"
 
+    "the wall clock reads 67:67 am"
+
     "smoeone is knocking from inside"
 
     jay "bro how am i inside and outside"
@@ -92,6 +94,8 @@ label archive_memory_01:
 label archive_memory_02:
 
     "MEMORY 002 - YUNA"
+
+    "TIMESTAMP: 03:33 AM"
 
     "you see yuna standing outside"
 
@@ -108,6 +112,12 @@ label archive_memory_03:
     "MEMORY 003- CLASSIFIED"
 
     "FILE CORRUPTED"
+
+    "TIMESTAMP: OVERWRITTEN"
+
+    "MODIFIED BY: DIR_YUNA"
+
+    jay "wait why does this one say edited"
 
     $ memory_03_seen = True
 
@@ -137,7 +147,7 @@ label archive_memory_04:
         jay "where tf is yuna anyway"
 
     $ memory_04_seen = True
-    
+
     jump archive_menu
 
 label memory_puzzle:
@@ -157,7 +167,7 @@ label memory_puzzle:
 
         "memory 002 - YUNA":
             jump memory_wrong
-        
+
         "memory 003 - CLASSIFIED":
             jump memory_correct_answer
 
@@ -200,7 +210,7 @@ label memory_wrong:
 
 label chapter_05_end:
 
-    scene black 
+    scene black
 
     if memory_correct:
 
@@ -227,7 +237,7 @@ label chapter_05_end:
         unknown "some memories are better left forgotten"
 
         jay "bro i need a factory reset"
-    
+
     "suddenly the archive begins collapsing"
 
     "EMERGENCY SHUTDOWN INITIATED"
@@ -238,6 +248,4 @@ label chapter_05_end:
 
     "END OF CHAPTER 5"
 
-    return
-
-    return
+    jump chapter_06

@@ -2,6 +2,8 @@ label chapter_01:
 
     scene black
 
+    show screen global_hud
+
     "SKIBIDI HARBOR"
     "June 67, 2067"
     "67:67 am"
@@ -59,7 +61,7 @@ label room_intro:
 
     "the dead man looks like u wtf"
 
-    "suddenly, the phone rangs"    
+    "suddenly, the phone rangs"
 
 label room_investigation:
 
@@ -68,7 +70,7 @@ label room_investigation:
     menu:
         "examine the body":
             jump examine_body
-        
+
         "check the telephone":
             jump check_phone
 
@@ -78,7 +80,7 @@ label room_investigation:
         "view evidence":
             call screen evidence_viewer
             jump room_investigation
-        
+
         "inspect hidden compartment" if body_examined and not cassette_found:
             jump hidden_compartment
 
@@ -152,10 +154,10 @@ label room_exit:
     menu:
         "open the door":
             jump open_door
-        
+
         "escape through the window":
             jump window_escape
-        
+
         "hide inside the room":
             jump hide_room
 
@@ -168,10 +170,6 @@ label open_door:
     unknown "we need to talk"
 
     $ escape_route = "door"
-
-    "you slowly open the door"
-
-    unknown "we need to talk"
 
     jump chapter_one_end
 
@@ -244,7 +242,7 @@ label chapter_one_end:
 
     elif escape_route == "hide":
         "the door slowly opens"
-    
+
     "CHAPTER 1 COMPLETE"
 
     jump chapter_02

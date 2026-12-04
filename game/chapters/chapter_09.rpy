@@ -1,0 +1,61 @@
+label chapter_09:
+
+    scene black
+
+    "CHAPTER 9: HARBOR BLACKCOUT"
+
+    "every streetlight in skibidi harbor flickers out at once"
+
+    "ATTEMPT 68: CITYWIDE RESET IN 60 seconds"
+
+    jay "bro why is the whole city in windows update"
+
+    jump ch9_core_gate
+
+label ch9_core_gate:
+
+    "you reach the harbor core doors"
+
+    if "VAULT MASTER KEY" in evidence:
+        "subject 66's master key clicks open the blast door"
+
+        jay "w KEY"
+
+    else:
+
+        "the keypad sparks-you force the emergency hatch open instead"
+        $ sanity = max(0, sanity - 5)
+
+    "iside, yuna is waiting by the reset core while aggents surrender the catwalk"
+
+    jump ch9_fraction_lock
+
+label ch9_fraction_lock:
+
+    yuna "jay, step away from the agents. we can shut it down together"
+
+    unknown "subject 67, stand down and accept attempt 68"
+
+    menu:
+        "side with yuna":
+            $ yuna_trust += 2
+            jay "alright yuna, lets finish this"
+            jump ch9_end
+
+        "side with the agents":
+            $ agent_reputation += 2
+            jay "sorry yuna, im tired of running"
+            jump ch9_end
+
+        "go rogue and overload the core":
+            $ sanity = max(0, sanity - 10)
+            jay "nah nobody gets the core"
+            jump ch9_end
+
+label ch9_end:
+
+    "the countdown hits 10 seconds"
+
+    "END OF CHAPTER 9"
+
+    return
