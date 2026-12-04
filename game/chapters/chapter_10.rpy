@@ -71,4 +71,5 @@ label show_stats:
         $ persistent.achievement.append("Brainrot Survivior")
     if len(evidence) >= 4 and "True Detective" not in persistent.achievement:
         $ persistent.achievement.append("True Detective")
-    return
+
+    jump credits

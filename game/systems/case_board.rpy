@@ -24,4 +24,9 @@ screen case_board():
             else:
                 text "3. Memory 003 -> ???" size 20
 
+            if "SUBJECT 66" in persistent.codex:
+                text "4. Who is Subject 66? -> Surviving clone from Attempt 01" size 20
+            else:
+                text "4. Who is Subject 66? -> ???" size 20
+
             textbutton _("Close") action Hide("case_board")

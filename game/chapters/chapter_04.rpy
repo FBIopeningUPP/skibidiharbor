@@ -184,6 +184,8 @@ label hack_lockdown:
 
     "red lights begin flashing"
 
+    call screen phone_text("UNKNOWN", "wrong code, 67. crawl through the hatch")
+
     unknown "UNAUTHORIZED ACCESS DETECTED"
 
     jay "bro spwnaed the final boss"

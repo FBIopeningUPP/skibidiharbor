@@ -80,6 +80,8 @@ label ch7_unedited_tape:
 
         "a final line flashes on the monitor: SUBJECT 67 SURVIVED"
 
+    call screen phone_text("SUBJECT 66", "come downstairs. i'm waiting by the printers")
+
     "end of chapter 7"
 
     jump chapter_08
