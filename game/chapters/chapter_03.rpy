@@ -2,6 +2,8 @@ label chapter_03:
 
     scene black
 
+    call init_hud
+
     $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 3)
 
     "CHAPTER 3: OPERATION RIZZ"
@@ -146,6 +148,8 @@ label recover_memory:
     $ sanity = max(0, sanity - 20)
 
     scene black
+
+    call init_hud
 
     "the screen flashes white"
 

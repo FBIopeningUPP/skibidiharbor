@@ -42,3 +42,9 @@ screen global_hud():
             bar value sanity range 100 xmaximum 180
             text "Suspicion: [suspicion]" size 18
             textbutton "Evidence" action show("evidence_viewer")
+
+
+label init_hud:
+    show screen global_hud
+    show screen sanity_overlay
+    return

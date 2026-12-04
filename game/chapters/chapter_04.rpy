@@ -2,6 +2,8 @@ label chapter_04:
 
     scene black
 
+    call init_hud
+
     $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 4)
 
     "SKIBIDI HARBOR: THE 67th RESET"
@@ -265,6 +267,8 @@ label hidden_archive:
 label chapter_04_end:
 
     scene black
+
+    call init_hud
 
     if reset_stopped:
 

@@ -2,6 +2,8 @@ label chapter_02:
 
     scene black
 
+    call init_hud
+
     $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 2)
 
     "CHAPTER 2: NEON FUNERAL"
@@ -39,7 +41,7 @@ label chapter_02_intro:
 
     "a phone starts vibrating"
 
-    call screen phone_text("UNKNOWN NUMBER", "STOP TRUSTING YOUR MEMORIES> FIND YUNA BEFORE SHE FINDS YOU")
+    call screen phone_text("UNKNOWN NUMBER", "STOP TRUSTING YOUR MEMORIES. FIND YUNA BEFORE SHE FINDS YOU")
 
     "STOP TRUSTING YOUR MEMORIES."
 
@@ -218,6 +220,8 @@ label surrender_agents:
 label chapter_02_end:
 
     scene black
+
+    call init_hud
 
     "END OF CHAPTER 2"
 

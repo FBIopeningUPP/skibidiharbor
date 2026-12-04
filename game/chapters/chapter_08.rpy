@@ -2,6 +2,8 @@ label chapter_08:
 
     scene black
 
+    call init_hud
+
     $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 8)
 
     "CHAPTER 8: SUBJECT 66"
