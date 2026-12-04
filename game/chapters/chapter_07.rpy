@@ -2,6 +2,8 @@ label chapter_07:
 
     scene black
 
+    $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 7)
+
     "CHAPTER 07: THE UNEDITED TAPE"
 
     if yuna_trust > 0:
@@ -32,7 +34,14 @@ label ch7_safehouse:
 
             "look around the desk":
                 "taped under the keyboard: Attempt 01"
-                jump ch7_unedited_tape
+                menu:
+                    "type: 067":
+                        $ sanity = max(0, sanity - 5)
+                        "ACCESS DENIED"
+                        jump ch7_safehouse
+                    "type: attempt_01":
+                        "DECRYPTING..."
+                        jump ch7_unedited_tape
 
 label ch7_unedited_tape:
 

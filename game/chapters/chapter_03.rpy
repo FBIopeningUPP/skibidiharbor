@@ -2,6 +2,8 @@ label chapter_03:
 
     scene black
 
+    $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 3)
+
     "CHAPTER 3: OPERATION RIZZ"
 
     "Skibidi Harbor - 4:04 AM"
@@ -17,9 +19,9 @@ label chapter_03:
         yuna "somewhere they cant track us"
 
         jay "this place smells like expired discord nitro"
-         
+
         jump subway_intro
-    
+
     elif agent_choice == "surrender":
 
         "you wake up strapped to a metal chair"
@@ -67,7 +69,7 @@ label subway_intro:
         yuna "you dont"
 
         jay "very reassuring"
-    
+
     "inside the folder is a photograph of jay"
 
     "IDENTIFY: CLASSIFIED"
@@ -137,7 +139,7 @@ label memory_terminal:
 label recover_memory:
 
     $ memory_recovered = True
-    $ memory_destroyed = False  
+    $ memory_destroyed = False
     $ sanity = max(0, sanity - 20)
 
     scene black
@@ -157,7 +159,7 @@ label recover_memory:
     jump memory_scene_end
 
 label destroy_memory:
-    
+
     $ memory_destroyed = True
     $ memory_recovered = False
     $ sanity = min(100, sanity + 5)
@@ -167,7 +169,7 @@ label destroy_memory:
     jay "some things are better left in the recyle bin"
 
     "but for a moment, you hear someone screaming"
-    
+
     jump memory_scene_end
 
 label memory_scene_end:
@@ -179,7 +181,7 @@ label memory_scene_end:
         "the man in the chair whispers your name"
 
         unknown "you were never supposed to replace me"
-    
+
     else:
 
         "the terminal displays one final message"
@@ -187,7 +189,7 @@ label memory_scene_end:
         "YOU HAVE DELETED THIS MEMROY 66 TIMES BEFORE"
 
         jay "bro even my brain has a recycle bin"
-    
+
     if sanity <= 70:
 
         "the walls begin breathing"

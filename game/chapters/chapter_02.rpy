@@ -1,7 +1,8 @@
-
 label chapter_02:
 
     scene black
+
+    $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 2)
 
     "CHAPTER 2: NEON FUNERAL"
 

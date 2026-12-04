@@ -2,6 +2,8 @@ label chapter_04:
 
     scene black
 
+    $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 4)
+
     "SKIBIDI HARBOR: THE 67th RESET"
 
     "a countdown appears"
@@ -17,7 +19,7 @@ label chapter_04:
         jay "how tf"
 
         yuna "theres a control terminal beneath sigma hotel"
-    
+
     else:
 
         unknown "subject 67 proceed to the reset chamber"
@@ -69,11 +71,11 @@ label security_door:
     else:
 
         "ACCESS DENIED - KEYCARD REQUIRED"
-        
+
         jay "bro wheretf is the admin"
 
         jump lab_entrance
-    
+
 label reset_chamber:
 
     "hundreds of glass chambers line the walls"
@@ -96,10 +98,10 @@ label chamber_investigation:
 
         "access the security camera":
             jump inspect_chamber_camera
-        
+
         "access the hidden archive" if chamber_logs_read and chamber_camera_checked and not secret_file_found:
             jump hidden_archive
-        
+
         "activate the reset terminal" if chamber_body_examined:
             jump reset_decision
 
@@ -132,7 +134,7 @@ label hacking_terminal:
 
         "enter 777":
             jump hack_failed
-        
+
         "enter 999":
             jump hack_failed
 
@@ -150,7 +152,7 @@ label hack_failed:
         jay "BRO got banned from his own brain"
 
         jump hack_lockdown
-    
+
     else:
 
         jay "nah let me cook"
@@ -202,7 +204,7 @@ label examine_chamber_body:
         "you recognize the man from your receovred memory"
 
         jay "i remember holding that gun"
-    
+
     else:
 
         jay "why does this guy look like my character preset"

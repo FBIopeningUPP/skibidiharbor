@@ -2,6 +2,8 @@ label chapter_08:
 
     scene black
 
+    $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 8)
+
     "CHAPTER 8: SUBJECT 66"
 
     "a hidden elevator beneath the arcade drops into a freezing concrete vault"
@@ -22,6 +24,9 @@ label ch8_subject_66:
 
     unknown " i am subject 66. yuna left me in the fire and printed you to replace men"
 
+    if sanity <= 50:
+        "for a second, eveyr 3d printer whispes your name at once" with vpunch
+        jay "nah my brain needs a reboot"
     menu:
         "ask who runs the agents":
             unknown "the city council. they fund operation rizz to erase witness"

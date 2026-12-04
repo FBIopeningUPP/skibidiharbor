@@ -321,6 +321,10 @@ screen navigation():
 
         textbutton _("About") action ShowMenu("about")
 
+        textbutton _("Endings") action ShowMenu("endings_screen")
+
+        textbutton _("Chapters") action ShowMenu("chapters_select")
+
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
             ## Help isn't necessary or relevant to mobile devices.

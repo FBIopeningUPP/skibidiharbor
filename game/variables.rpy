@@ -40,3 +40,8 @@ default memory_04_seen = False
 
 default memory_answered = False
 default memory_correct = False
+
+default selected_evidence = ""
+default persistent.endings = []
+
+default persistent.unlocked_chapter = 1

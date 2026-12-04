@@ -3,6 +3,7 @@ label chapter_01:
     scene black
 
     show screen global_hud
+    show screen sanity_overlay
 
     "SKIBIDI HARBOR"
     "June 67, 2067"

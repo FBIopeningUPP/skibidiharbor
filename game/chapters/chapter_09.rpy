@@ -2,6 +2,8 @@ label chapter_09:
 
     scene black
 
+    $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 9)
+
     "CHAPTER 9: HARBOR BLACKCOUT"
 
     "every streetlight in skibidi harbor flickers out at once"
@@ -28,6 +30,8 @@ label ch9_core_gate:
 
     "iside, yuna is waiting by the reset core while aggents surrender the catwalk"
 
+    if agent_reputation > 0:
+        unknown "subject 67, you cooperated before. dont throw it away now"
     jump ch9_fraction_lock
 
 label ch9_fraction_lock:

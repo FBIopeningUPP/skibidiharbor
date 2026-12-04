@@ -2,6 +2,8 @@ label chapter_06:
 
     scene black
 
+    $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 6)
+
     "CHAPTER 6: IDENTITY CRISIS"
 
     "alarms are screamign everywhere"
@@ -34,6 +36,8 @@ label ch6_construction:
 
     yuna "because if u saw the original, you wouldnt survive the truth"
 
+    if suspicion > 0:
+        "you notice yunas hands are shaking-she's hiding somethin bigger"
     menu:
         "trust her for now":
             $ yuna_trust += memory_01_seen
