@@ -16,6 +16,7 @@ label chapter_10:
         jump ending_yuna
     else:
         jump ending_agents
+
 label ending_glitch:
     "ERROR: SANITY CRITICAL"
     jay "bro i can see the renpy script file"
@@ -23,7 +24,9 @@ label ending_glitch:
     "ENDING 4: BRAINROT SINGULARITY"
     if "Break the loop" not in persistent.endings:
         $ persistent.endings.append("Break the Loop")
+    jay "yo milind why did u code like that"
     return
+
 label ending_true:
     "you smash the rest core. the 3d printers go dead"
     jay "no more attempts. i'm out"
@@ -31,7 +34,12 @@ label ending_true:
     "ENDING 1: BREAK THE LOOP"
     if "Brainrot singuliarity" not in persistent.endings:
         $ persistent.endings.append("Brainrot singularity")
+    if "Loop Breaker" not in persistent.achievements:
+        $ persistent.achievements.append("Loop Breaker")
+    yuna "you actually broke it"
+    jay "year tell subject 68 hes off the book"
     jump show_stats
+
 label ending_yuna:
     yuna "you staed, jay"
     jay "someone needs to keep an eye on you director"
@@ -39,7 +47,10 @@ label ending_yuna:
     "ENDING 2: FOREVER 67"
     if "Forever 67" not in persistent.endings:
         $ persistent.endings.append("Forever 67")
+    "the city light flicker back on, quite and neon"
+    jay "alright director. whats our next move"
     jump show_stats
+
 label ending_agents:
     unknown "subject 67 retired. booking subject 68"
     jay "bro i didnt even get a severagne package"
@@ -47,8 +58,13 @@ label ending_agents:
     "ENDING 3: SYSTEM REBOOT"
     if "System Reboot" not in persistent.endings:
         $ persistent.endings.append("Brainrot singularity")
+    unknown "memory wire complete. welcome to room 404"
     jump show_stats
 
 label show_stats:
     "FINAL STATS - Sanity: [sanity]/100 | Suspicioin: [suspicion] | Yuna Trust: [yuna_trust] | Evidence: [len(evidence)]"
+    if sanity >= 50 and "Brainrot Survior" not in persistent.achievement:
+        $ persistent.achievement.append("Brainrot Survivior")
+    if len(evidence) >= 4 and "True Detective" not in persistent.achievement:
+        $ persistent.achievement.append("True Detective")
     return

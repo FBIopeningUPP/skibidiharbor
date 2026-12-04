@@ -226,6 +226,9 @@ label read_experiment_logs:
 
     "PROJECT DIRECTOR: YUNA"
 
+    if "DIRECTOR YUNA" not in persistent.codex:
+        $ persistent.codex.append("DIERCTOR YUNA")
+
     jay "NAH SHE WAS THE ADMIN THIS WHOEL TIME"
 
     $ chamber_logs_read = True
@@ -286,5 +289,8 @@ label chapter_04_end:
         jay "bro i think im the villian"
 
     "END OF CHAPTER 4"
+
+    if "67th Reset" not in persistent.achievements:
+        $ persistent.achievement.append("67th Reset")
 
     jump chapter_05

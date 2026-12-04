@@ -26,8 +26,7 @@ label ch6_yuna_check:
         else:
             jay "bro why are u always spawning out of nowhere"
     else:
-        "your phone buzzes in the dark"
-        yuna "jay, get to the roof. dont trust anyone down there"
+        call screen phone_text("YUNA", "jay, get to the roof. dont trust anyone down there")
     jump ch6_construction
 
 label ch6_construction:

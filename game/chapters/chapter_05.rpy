@@ -181,6 +181,9 @@ label memory_correct_answer:
     $ memory_answered = True
     $ memory_correct = True
 
+    if "Admin Perms" not in persistent.achievement:
+        $ persistent.achievement.append("Admin perms")
+
     "CORRUPTED MEMORY IDENTIFIED"
 
     "MEMORY 003 WAS MANUALLY ALTERED"

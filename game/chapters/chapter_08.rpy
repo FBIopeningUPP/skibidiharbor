@@ -24,6 +24,9 @@ label ch8_subject_66:
 
     unknown " i am subject 66. yuna left me in the fire and printed you to replace men"
 
+    if "SUBJECT 66" not in persistent.codex:
+        $ persistent.codex.append("SUBJECT 66")
+
     if sanity <= 50:
         "for a second, eveyr 3d printer whispes your name at once" with vpunch
         jay "nah my brain needs a reboot"

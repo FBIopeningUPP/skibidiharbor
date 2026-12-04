@@ -45,3 +45,7 @@ default selected_evidence = ""
 default persistent.endings = []
 
 default persistent.unlocked_chapter = 1
+
+default persistent.codex = []
+
+default persistent.achievement = []

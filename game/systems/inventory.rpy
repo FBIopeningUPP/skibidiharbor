@@ -1,8 +1,8 @@
 init python:
     evidence_notes = {
         "SUBJECT 67 ID": "Carved into the dead lookalike's wrist in Room 404.",
-        "LOOP 67:" "Cassette tape warning: don't trust the woman outside.",
-        "LAB KEYCARD" "Found under the security desk. Opens the Reset Chamber.",
+        "LOOP 67": "Cassette tape warning: don't trust the woman outside.",
+        "LAB KEYCARD": "Found under the security desk. Opens the Reset Chamber.",
         "REPLACEMENT PROTOCOL": "Encrypted file linking Director Yuna to Subject 67.",
         "VAULT MASTER KEY": "Given by Subject 66. Opens the Harbor Core."
     }

@@ -39,7 +39,7 @@ label chapter_02_intro:
 
     "a phone starts vibrating"
 
-    "UNKNOWN NUMBER:"
+    call screen phone_text("UNKNOWN NUMBER", "STOP TRUSTING YOUR MEMORIES> FIND YUNA BEFORE SHE FINDS YOU")
 
     "STOP TRUSTING YOUR MEMORIES."
 
@@ -57,6 +57,9 @@ label meet_yuna:
     "a woman approaches from the shadows"
 
     yuna "jay finnaly"
+
+    if len(persistent.endings) > 0:
+        yuna "ou look like youve done this before, jay"
 
     jay "whotf are u"
 

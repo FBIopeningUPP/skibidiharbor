@@ -11,6 +11,9 @@ label chapter_01:
 
     "sigma hotel - room 404"
 
+    if len(persistent.endings) > 0:
+        jay "wait... why do i already know this room number"
+
     "blood hits the hotel window"
 
     "3d printer clicks"
@@ -103,6 +106,9 @@ label examine_body:
 
         $ evidence.append("SUBJECT 67 ID")
         $ body_examined = True
+
+        if "SUBJECT 67" not in persistent.codex:
+            $ persistent.codex.append("SUBJECT 67")
 
         "evidence collected: SUBJECT 67 ID"
 

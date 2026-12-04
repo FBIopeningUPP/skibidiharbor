@@ -112,6 +112,9 @@ label operation_rizz_reveal:
 
     "CURRENT SUBJECT: REPLACEMENT"
 
+    if "OPERATION RIZZ" not in persistent.codex:
+        $ persistent.codex.append("OPERATOIN RIZZ")
+
     jay "so my whole life is basically a corrupted save file"
 
     "a new file appears"
