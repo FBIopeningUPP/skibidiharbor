@@ -38,10 +38,17 @@ screen global_hud():
         padding (15, 15)
         vbox:
             spacing 5
-            text "Sanity: [sanity]/100" size 18
+            if sanity <= 50:
+                text "Sanity: [sanity]/100 (UNSTABLE)" size 18 color "#ff4444"
+                text "Subject: ???" size 16 color "#ff4444"
+            else:
+                text "Sanity: [sanity]/100" size 18
+                text "Subject: 67" size 16
+
             bar value sanity range 100 xmaximum 180
             text "Suspicion: [suspicion]" size 18
             textbutton "Evidence" action show("evidence_viewer")
+            textbutton "Close" action Hide("case_board")
 
 
 label init_hud:

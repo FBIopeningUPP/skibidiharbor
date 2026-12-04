@@ -4,6 +4,8 @@ label chapter_10:
 
     call init_hud
 
+    $ renpy.change_window_title("Skibidi Harbor - ERROR 67")
+
     $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 10)
 
     "CHAPTER 10: ATTEMPT 68"

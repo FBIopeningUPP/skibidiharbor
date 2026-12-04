@@ -19,6 +19,21 @@ label chapter_07:
 
 label ch7_safehouse:
 
+    menu:
+        "check the arcade cabinets":
+            "every cabinet is running a loop of room 404"
+            jay "bro they turned my trauma into a high score"
+            $ suspicion += 1
+            jump ch7_safehouse
+
+        "inspect the server rack":
+            "67 hard drives are stacked in a row-66 of them are melted"
+            $ sanity = max(0, sanity - 5)
+            jump ch7_safehouse
+
+        "open the offline drive":
+            "you plug in the drive"
+
     "you slip inside the abondened arcade. an old CRT MONITOR hums in the back"
 
     if secret_file_found:

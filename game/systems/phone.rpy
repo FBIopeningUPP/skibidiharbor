@@ -1,6 +1,7 @@
 screen phone_text(sender, msg):
     modal true
     frame:
+        background Frame(Solid("#07140ee6"), 4, 4)
         align (0.5, 0.5)
         padding (30, 30)
         xmaximum 500

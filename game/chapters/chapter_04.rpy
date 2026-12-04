@@ -110,6 +110,11 @@ label chamber_investigation:
 label reset_decision:
 
     menu:
+        "let the printer decide" if sanity <= 50:
+            $ sanity = max(0, sanity - 10)
+            $ reset_stopped = False
+            jay "bro i just let RNesus take the wheel"
+            jump chapter_04_end
         "stop the reset":
             $ reset_stopped = True
             jump chapter_04_end

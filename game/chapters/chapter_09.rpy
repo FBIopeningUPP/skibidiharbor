@@ -38,6 +38,10 @@ label ch9_core_gate:
 
 screen ch9_timer():
     timer 8.0 action [Hide("ch9_timer"), Jump("ch9_timeout")]
+    text "DECIDE FAST - 8s!" at glitch:
+        align (0.5, 0.15)
+        size 32
+        color "#ff3333"
 
 label ch9_fraction_lock:
 
@@ -45,8 +49,15 @@ label ch9_fraction_lock:
 
     unknown "subject 67, stand down and accept attempt 68"
 
-    show screen ch9_timer
+    if suspicion >= 2:
+        jay "ive seen the burnt clipboard and the arcade drives. youre both lying"
 
+    if yuna_trust > 0:
+        yuna "jay, i only lied to keep you alive through 67 resets"
+    else:
+        yuna "say whatever you want, 67. youre stiill my backup"
+
+    show screen ch9_timer
     menu:
         "side with yuna":
             hide screen ch9_timer

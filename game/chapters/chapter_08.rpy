@@ -14,6 +14,15 @@ label chapter_08:
 
     jay "nah bro this is litreally a jay factory"
 
+    menu:
+        "check printer #67":
+            "the tray is still warm, your name is on the print queue"
+            $ sanity = max(0, sanity - 5)
+
+        "check the burnt clipboard":
+            "ATTEMPT 01 - SUBEJCT 66 TERMINATION FAILED"
+            $ suspicion += 1
+
     jump ch8_subject_66
 
 label ch8_subject_66:
@@ -60,6 +69,8 @@ label ch8_choice:
 label ch8_end:
 
     "sirens echo from the harbor above"
+
+    call screen phone_text("UNKNOWN", "subject 67, dont trust either of them")
 
     "END OF CHAPTER 8"
 

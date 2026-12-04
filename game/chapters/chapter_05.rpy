@@ -4,6 +4,8 @@ label chapter_05:
 
     call init_hud
 
+    $ renpy.change_window_title("Skibidi Harbor - SUBJECT 67")
+
     $ persistent.unlocked_chapter = max(persistent.unlocked_chapter, 5)
 
     "CHAPTER 5: FALSE MEMORIES"

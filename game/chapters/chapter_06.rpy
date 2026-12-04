@@ -39,6 +39,15 @@ label ch6_construction:
 
     if suspicion > 0:
         "you notice yunas hands are shaking-she's hiding somethin bigger"
+
+    if "LOOP 67" in evidence:
+        jay "even the cassette from room 404 told me not to trust you"
+        yuna "that cassette was recorded by attempt 66, jay. he want you to fail"
+
+    if sanity <= 50:
+        "for a split second, yunas face flickers into static" with red_flash
+        jay "bro did your textures just fail to load"
+
     menu:
         "trust her for now":
             $ yuna_trust += memory_01_seen
